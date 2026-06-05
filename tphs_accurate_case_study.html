@@ -1,0 +1,441 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.w{padding:1.5rem 0;font-family:var(--font-sans);}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:#EEF0FF;border:0.5px solid #B8BEF0;border-radius:20px;padding:4px 12px;font-size:11px;color:#3B2F7E;letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px;}
+.cs-hero{background:#3B2F7E;border-radius:14px;padding:2rem;margin-bottom:1.8rem;}
+.cs-hero h1{font-size:22px;font-weight:500;color:#fff;margin-bottom:6px;}
+.cs-hero h1 span{color:#F5C842;}
+.cs-hero p{font-size:13px;color:#B8A8E8;margin-bottom:1.2rem;line-height:1.6;}
+.chips{display:flex;flex-wrap:wrap;gap:7px;}
+.chip{border-radius:20px;padding:4px 11px;font-size:11px;}
+.chip-y{background:rgba(245,200,66,0.2);border:0.5px solid rgba(245,200,66,0.4);color:#F5C842;}
+.chip-w{background:rgba(255,255,255,0.1);border:0.5px solid rgba(255,255,255,0.2);color:#ccc;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.8rem;}
+.stat{background:var(--color-background-secondary);border-radius:10px;padding:12px 14px;}
+.stat .n{font-size:20px;font-weight:500;color:var(--color-text-primary);}
+.stat .l{font-size:11px;color:var(--color-text-secondary);margin-top:2px;line-height:1.4;}
+.sl{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:.8rem;}
+.sec{margin-bottom:1.8rem;}
+.scrl{font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:7px;}
+.screen{border:0.5px solid var(--color-border-tertiary);border-radius:13px;overflow:hidden;margin-bottom:1rem;background:#fff;}
+.sbar{background:#111;padding:8px 14px;display:flex;align-items:center;gap:6px;}
+.d{width:8px;height:8px;border-radius:50%;}
+.url{font-size:10px;color:rgba(255,255,255,0.3);margin-left:8px;font-family:var(--font-mono);}
+
+/* ── REAL NAV ── */
+.rnav{background:#fff;border-bottom:1px solid #eee;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:62px;}
+.rlogo{display:flex;align-items:center;gap:10px;}
+.rlogo-circle{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,#F5C842 0%,#D4A017 60%,#3B2F7E 100%);border:2px solid #3B2F7E;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;text-align:center;line-height:1.1;flex-shrink:0;}
+.rlogo-text{font-size:22px;font-weight:700;color:#3B2F7E;letter-spacing:-.01em;}
+.rnlinks{display:flex;gap:22px;}
+.rnlinks a{font-size:12px;font-weight:500;color:#333;text-decoration:none;letter-spacing:.01em;}
+.rapply{background:#F5C842;color:#1a1a1a;border:none;border-radius:6px;padding:9px 18px;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.02em;}
+
+/* ── REAL HERO ── */
+.rhero{position:relative;background:linear-gradient(rgba(30,20,60,0.55),rgba(30,20,60,0.45)),#4A3A6A;min-height:220px;display:flex;align-items:center;padding:32px 28px;overflow:hidden;}
+.rhero::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,0.01) 0px,rgba(255,255,255,0.01) 1px,transparent 1px,transparent 40px);}
+.rhero-content{position:relative;z-index:1;}
+.rhero h2{font-size:28px;font-weight:800;color:#fff;line-height:1.2;max-width:520px;margin-bottom:10px;}
+.rhero h2 span{color:#1DC9A0;}
+.rhero p{font-size:13px;color:rgba(255,255,255,0.75);margin-bottom:18px;}
+.rhero-btn{background:#3B2F7E;color:#fff;border:none;border-radius:6px;padding:11px 24px;font-size:13px;font-weight:600;cursor:pointer;}
+
+/* ── PROGRAMS SECTION ── */
+.prog-sec{background:#fff;padding:24px 20px;}
+.prog-label{display:inline-block;border:1px solid #3B2F7E;border-radius:4px;padding:4px 14px;font-size:10px;font-weight:600;color:#3B2F7E;letter-spacing:.06em;margin-bottom:10px;}
+.prog-title{font-size:22px;font-weight:800;color:#1a1a1a;text-align:center;margin-bottom:6px;letter-spacing:-.01em;}
+.prog-sub{font-size:12px;color:#666;text-align:center;margin-bottom:18px;line-height:1.6;max-width:500px;margin-left:auto;margin-right:auto;}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px;}
+.prog-card{border:1px solid #eee;border-radius:10px;overflow:hidden;}
+.prog-img{height:80px;display:flex;align-items:center;justify-content:center;font-size:32px;}
+.prog-body{padding:10px 12px;}
+.prog-name{font-size:13px;font-weight:700;color:#1a1a1a;margin-bottom:4px;}
+.prog-desc{font-size:11px;color:#666;line-height:1.5;margin-bottom:8px;}
+.prog-btn{background:#3B2F7E;color:#fff;border:none;border-radius:5px;padding:6px;font-size:11px;font-weight:500;cursor:pointer;width:100%;}
+.explore-btn{background:#F5C842;color:#1a1a1a;border:none;border-radius:6px;padding:9px 20px;font-size:12px;font-weight:700;cursor:pointer;display:block;margin:0 auto;}
+
+/* ── PILLARS ── */
+.pillars-sec{background:linear-gradient(135deg,#FFF5F0 0%,#FFF0F5 30%,#F0FFF8 70%,#F0F8FF 100%);padding:22px 20px;}
+.pillars-title{font-size:20px;font-weight:800;color:#1a1a1a;text-align:center;margin-bottom:16px;line-height:1.3;}
+.pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.pillar-card{background:rgba(255,255,255,0.8);border-radius:10px;padding:14px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:0.5px solid rgba(255,255,255,0.9);}
+.pillar-text{font-size:11px;font-weight:600;color:#1a1a1a;line-height:1.4;max-width:120px;}
+.pillar-icon{width:32px;height:32px;flex-shrink:0;background:#1DC9A0;border-radius:6px;display:flex;align-items:center;justify-content:center;}
+.pillar-icon i{font-size:16px;color:#fff;}
+
+/* ── MARQUEE BANNER ── */
+.marquee-banner{background:#0D1B3E;padding:18px 20px;display:flex;align-items:center;gap:20px;overflow:hidden;}
+.marquee-item{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.marquee-word{font-size:20px;font-weight:700;color:#fff;letter-spacing:-.01em;}
+.marquee-word.outline{-webkit-text-stroke:1px rgba(255,255,255,0.4);color:transparent;}
+.marquee-cap{color:#1DC9A0;font-size:22px;}
+
+/* ── INFO CARDS ── */
+.info-sec{background:linear-gradient(135deg,#FFF5F0,#F5F0FF,#F0FFF8);padding:22px 20px;}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.info-card{background:#fff;border-radius:10px;padding:16px;border:0.5px solid #eee;}
+.info-card h4{font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:8px;}
+.info-card p{font-size:11px;color:#555;line-height:1.6;margin-bottom:12px;}
+.info-icon{width:50px;height:50px;margin-bottom:10px;}
+.read-btn{background:#3B2F7E;color:#fff;border:none;border-radius:6px;padding:8px 16px;font-size:11px;font-weight:600;cursor:pointer;width:100%;}
+.arrow-btn{width:36px;height:36px;background:#3B2F7E;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:auto;}
+.arrow-btn i{font-size:16px;color:#fff;}
+
+/* ── SUPER SKILL ── */
+.skill-sec{background:#fff;padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;}
+.skill-l h3{font-size:28px;font-weight:900;color:#1DC9A0;line-height:1;}
+.skill-l h3 span{display:block;font-size:18px;font-weight:900;color:#3B2F7E;letter-spacing:.02em;}
+.skill-l p{font-size:11px;color:#555;margin:8px 0 10px;line-height:1.6;}
+.skill-prog{font-size:11px;font-weight:600;color:#1a1a1a;margin-bottom:6px;}
+.skill-item{font-size:11px;color:#444;display:flex;align-items:center;gap:5px;margin-bottom:3px;}
+.skill-item::before{content:'✓';color:#1DC9A0;font-weight:700;font-size:12px;}
+.since-block{text-align:left;}
+.since-block .big{font-size:42px;font-weight:800;color:#1a1a1a;line-height:1;}
+.since-block .year{font-size:22px;font-weight:800;color:#1a1a1a;}
+.since-block p{font-size:11px;color:#666;margin:6px 0 10px;}
+.about-btn{border:1.5px solid #1a1a1a;border-radius:5px;padding:5px 14px;font-size:11px;font-weight:600;color:#1a1a1a;background:transparent;cursor:pointer;}
+
+/* ── AWARDS ── */
+.award-sec{background:#fff;padding:14px 20px;}
+.award-label{display:inline-block;border:1px solid #3B2F7E;border-radius:4px;padding:4px 14px;font-size:10px;font-weight:600;color:#3B2F7E;letter-spacing:.06em;margin-bottom:10px;}
+.award-title{font-size:18px;font-weight:800;color:#1a1a1a;text-align:center;margin-bottom:14px;line-height:1.4;}
+.award-banner{background:linear-gradient(rgba(30,15,60,0.75),rgba(30,15,60,0.75)),#3B2F7E;border-radius:10px;padding:16px 20px;display:flex;align-items:center;gap:16px;margin-bottom:10px;}
+.award-num{font-size:36px;font-weight:900;color:#fff;flex-shrink:0;min-width:70px;}
+.award-divider{width:2px;height:40px;background:rgba(255,255,255,0.3);flex-shrink:0;}
+.award-title2{font-size:15px;font-weight:700;color:#fff;line-height:1.3;flex:1;}
+.award-desc{font-size:11px;color:rgba(255,255,255,0.6);flex:1;}
+.view-btn{background:#fff;color:#3B2F7E;border:none;border-radius:6px;padding:7px 14px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;}
+
+/* ── FOOTER ── */
+.rfooter{background:#0D1B3E;padding:24px 20px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:16px;}
+.footer-logo{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.footer-logo-circle{width:38px;height:38px;border-radius:50%;background:radial-gradient(#F5C842,#D4A017);border:2px solid #F5C842;}
+.footer-logo-text{font-size:20px;font-weight:800;color:#fff;}
+.footer-desc{font-size:11px;color:#7A8BA0;line-height:1.6;}
+.footer-col h5{font-size:13px;font-weight:700;color:#fff;margin-bottom:10px;}
+.footer-col a{display:block;font-size:11px;color:#7A8BA0;margin-bottom:6px;text-decoration:none;}
+.footer-contact{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;}
+.fc-icon{width:28px;height:28px;background:#1B2F55;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fc-icon i{font-size:13px;color:#7A9AC0;}
+.fc-text{font-size:11px;color:#7A8BA0;line-height:1.5;}
+.footer-copy{border-top:0.5px solid #1B2F55;margin-top:16px;padding-top:12px;text-align:center;font-size:11px;color:#4A5A70;}
+
+/* ── ANALYSIS ── */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.icard{border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:14px;}
+.icard h4{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px;}
+.icard p{font-size:12px;color:var(--color-text-secondary);line-height:1.6;}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.2rem;}
+.ba{border-radius:10px;padding:14px;}
+.ba.b{background:#FFF5F5;border:0.5px solid #F7C1C1;}
+.ba.a{background:#E1F5EE;border:0.5px solid #9FE1CB;}
+.ba h4{font-size:12px;font-weight:500;margin-bottom:8px;}
+.ba.b h4{color:#A32D2D;}.ba.a h4{color:#0F6E56;}
+.ba-item{font-size:11px;line-height:1.7;}
+.ba.b .ba-item{color:#7A3333;}.ba.a .ba-item{color:#0F5040;}
+.techrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem;}
+.tpill{background:var(--color-background-secondary);border-radius:20px;padding:5px 13px;font-size:12px;color:var(--color-text-primary);display:flex;align-items:center;gap:6px;}
+.tpill i{font-size:14px;color:#3B2F7E;}
+.contribs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem;}
+.contrib{background:var(--color-background-secondary);border-radius:10px;padding:14px;}
+.ctag{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:12px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em;}
+.ct-u{background:#EEF0FF;color:#3B2F7E;}.ct-f{background:#E1F5EE;color:#0F6E56;}
+.contrib h4{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px;}
+.contrib p{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.cta{background:#EEF0FF;border-radius:12px;padding:1.4rem;text-align:center;}
+.cta h3{font-size:15px;font-weight:500;color:#3B2F7E;margin-bottom:5px;}
+.cta p{font-size:12px;color:#6B60A8;margin-bottom:1rem;}
+.cta-row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;}
+.cb{padding:8px 18px;border-radius:8px;font-size:12px;cursor:pointer;border:none;}
+.cb-fill{background:#3B2F7E;color:#fff;}
+.cb-out{background:transparent;border:0.5px solid #3B2F7E !important;color:#3B2F7E;}
+hr.div{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1.4rem 0;}
+</style>
+
+<h2 class="sr-only">The Programmer High School — Accurate UI/UX Case Study</h2>
+
+<div class="w">
+
+<!-- CASE STUDY HEADER -->
+<div class="cs-hero">
+  <div class="hero-tag"><i class="ti ti-building-school" aria-hidden="true"></i> Real client · FutureSol Tech internship</div>
+  <h1>The Programmer <span>High School</span></h1>
+  <p>UI/UX and frontend work on the live production website — theprogrammerschool.edu.pk — built by FutureSol Tech during Humaiza's internship in 2024–25.</p>
+  <div class="chips">
+    <span class="chip chip-y">Real Client</span>
+    <span class="chip chip-y">Live Production</span>
+    <span class="chip chip-w">FutureSol Tech Internship</span>
+    <span class="chip chip-w">UI/UX Principles</span>
+    <span class="chip chip-w">Responsive Design</span>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="n">Live</div><div class="l">Real production site</div></div>
+  <div class="stat"><div class="n">6+</div><div class="l">Sections designed</div></div>
+  <div class="stat"><div class="n">Real</div><div class="l">Client requirements</div></div>
+  <div class="stat"><div class="n">2024</div><div class="l">FutureSol internship</div></div>
+</div>
+
+<!-- ACTUAL SITE RECREATION -->
+<div class="sec">
+  <div class="sl">Accurate site recreation — homepage scroll</div>
+  <p class="scrl">Built from real screenshots · Exact colours, layout and components</p>
+
+  <div class="screen">
+    <div class="sbar">
+      <div class="d" style="background:#FF5F57"></div>
+      <div class="d" style="background:#FFBD2E"></div>
+      <div class="d" style="background:#28CA41"></div>
+      <span class="url">theprogrammerschool.edu.pk</span>
+    </div>
+
+    <!-- NAV -->
+    <div class="rnav">
+      <div class="rlogo">
+        <div class="rlogo-circle">TPHS</div>
+        <div class="rlogo-text">TPHS</div>
+      </div>
+      <div class="rnlinks">
+        <a href="#">ABOUT US ▾</a>
+        <a href="#">ACADEMICS ▾</a>
+        <a href="#">ADMISSIONS</a>
+        <a href="#">GALLERY</a>
+        <a href="#">CONTACT US</a>
+      </div>
+      <button class="rapply">APPLY ONLINE</button>
+    </div>
+
+    <!-- HERO -->
+    <div class="rhero">
+      <div class="rhero-content">
+        <h2>Where Academic Excellence Meets <span>Future Ready Skills</span></h2>
+        <p>At The Programmer High School, we prepare students for the digital future – today.</p>
+        <button class="rhero-btn">Register Now</button>
+      </div>
+    </div>
+
+    <!-- PROGRAMS -->
+    <div class="prog-sec">
+      <div style="text-align:center"><span class="prog-label">THE PROGRAMMER HIGH SCHOOL</span></div>
+      <div class="prog-title">PROGRAMES OFFERED</div>
+      <p class="prog-sub">We believe in preparing students not only for exams—but for the future. Our Special Programs are designed to unlock creativity, enhance technical skills, and nurture innovation from an early age.</p>
+      <div class="prog-grid">
+        <div class="prog-card">
+          <div class="prog-img" style="background:linear-gradient(135deg,#87CEEB,#1B6CA8);">🏫</div>
+          <div class="prog-body">
+            <div class="prog-name">Pre-Primary</div>
+            <div class="prog-desc">A foundation program designed to foster early learning and development for young children.</div>
+            <button class="prog-btn">Read More</button>
+          </div>
+        </div>
+        <div class="prog-card">
+          <div class="prog-img" style="background:linear-gradient(135deg,#B8D4E8,#5A8FAA);">🔧</div>
+          <div class="prog-body">
+            <div class="prog-name">Primary</div>
+            <div class="prog-desc">A comprehensive program that builds the foundation of essential skills in core subjects.</div>
+            <button class="prog-btn">Read More</button>
+          </div>
+        </div>
+        <div class="prog-card">
+          <div class="prog-img" style="background:linear-gradient(135deg,#C8D8E8,#6A7A8A);">🎓</div>
+          <div class="prog-body">
+            <div class="prog-name">Middle</div>
+            <div class="prog-desc">An intermediate program focusing on critical thinking, problem-solving, and subject mastery.</div>
+            <button class="prog-btn">Read More</button>
+          </div>
+        </div>
+      </div>
+      <button class="explore-btn">Explore All Programs</button>
+    </div>
+
+    <!-- PILLARS -->
+    <div class="pillars-sec">
+      <div class="pillars-title">Our Core Pillars<br>at The Programmer High School</div>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <span class="pillar-text">Academic Excellence with Expert Support</span>
+          <div class="pillar-icon"><i class="ti ti-world" aria-hidden="true"></i></div>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-text">Concept-Based Testing & Evaluation</span>
+          <div class="pillar-icon"><i class="ti ti-pencil" aria-hidden="true"></i></div>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-text">Personal Development & Character Building</span>
+          <div class="pillar-icon"><i class="ti ti-briefcase" aria-hidden="true"></i></div>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-text">Communication & Language Excellence</span>
+          <div class="pillar-icon"><i class="ti ti-code" aria-hidden="true"></i></div>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-text">Future Skills: Coding, AI & Digital Business</span>
+          <div class="pillar-icon"><i class="ti ti-target" aria-hidden="true"></i></div>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-text">Career Counseling & Goal Setting</span>
+          <div class="pillar-icon"><i class="ti ti-photo-ai" aria-hidden="true"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARQUEE BANNER -->
+    <div class="marquee-banner">
+      <div class="marquee-item"><span class="marquee-word outline">Excellence</span></div>
+      <div class="marquee-item"><span class="marquee-cap">🎓</span><span class="marquee-word">Innovation</span></div>
+      <div class="marquee-item"><span class="marquee-cap">🎓</span><span class="marquee-word outline">Technology</span></div>
+      <div class="marquee-item"><span class="marquee-cap">🎓</span><span class="marquee-word">Success</span></div>
+    </div>
+
+    <!-- INFO CARDS -->
+    <div class="info-sec">
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Director's Message</h4>
+          <p>As a school registered with the Department of Education, Punjab, and affiliated with BISE Bahawalpur, we are proud to uphold the highest standards in education for both boys and girls.<br><br>We invite you to become part of The Programmer High School family, where your child's future is built with knowledge, skills, and faith.</p>
+          <button class="read-btn">Read More</button>
+        </div>
+        <div class="info-card" style="display:flex;flex-direction:column;">
+          <div style="width:50px;height:50px;margin-bottom:10px;background:#FFF0F0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px;">🏆</div>
+          <h4>Mission Statement</h4>
+          <p>At The Programmer High School, our mission goes beyond traditional academics. We aim to nurture students with strong moral values, technical skills, and global thinking.</p>
+          <div style="margin-top:auto;padding-top:10px;">
+            <div class="arrow-btn"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></div>
+          </div>
+        </div>
+        <div class="info-card" style="display:flex;flex-direction:column;">
+          <div style="width:50px;height:50px;margin-bottom:10px;background:#FFF8E8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px;">💡</div>
+          <h4>Our Vision</h4>
+          <p>At The Programmer High School, our vision is rooted in Excellence, Skills, Global Standards, and Islamic Values. We are preparing students for a rapidly changing world by integrating Artificial Intelligence...</p>
+          <div style="margin-top:auto;padding-top:10px;">
+            <div class="arrow-btn"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUPER SKILL + SINCE 2011 -->
+    <div class="skill-sec">
+      <div class="skill-l">
+        <h3>Super<span>SKILL SECTION</span></h3>
+        <p>Say goodbye to traditional learning! Super skill section is a bag-less book-less, and tech-driven section of TPHS designed students from age 7+</p>
+        <div class="skill-prog">Our Programs</div>
+        <div class="skill-item">SSS Primary</div>
+        <div class="skill-item">SSS Middle</div>
+      </div>
+      <div class="since-block">
+        <div class="big">Since</div>
+        <div class="year">2011</div>
+        <p>History of The Programmer High School</p>
+        <button class="about-btn">ABOUT US</button>
+      </div>
+    </div>
+
+    <!-- AWARDS -->
+    <div class="award-sec">
+      <div style="text-align:center"><span class="award-label">AWARDS & RECOGNITIONS</span></div>
+      <div class="award-title">Some of the key awards and<br>recognitions include:</div>
+      <div class="award-banner">
+        <div class="award-num">95%</div>
+        <div class="award-divider"></div>
+        <div class="award-title2">Success Rate in Board Exams</div>
+        <div class="award-desc">Over 700 students have successfully passed</div>
+        <button class="view-btn">View All</button>
+      </div>
+      <div class="award-banner" style="background:linear-gradient(rgba(10,5,40,0.8),rgba(10,5,40,0.8)),#2A1F5E;">
+        <div class="award-num">1st</div>
+        <div class="award-divider"></div>
+        <div class="award-title2">Position in Punjab-Level Speech Competition</div>
+        <div class="award-desc">Our student secured 1st position in an inter-school speech competition</div>
+        <button class="view-btn" style="background:#3B2F7E;color:#fff;">View All</button>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="rfooter">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <div class="footer-logo-circle"></div>
+            <div class="footer-logo-text">TPHS</div>
+          </div>
+          <p class="footer-desc">As a school registered with the Department of Education, Punjab, and affiliated with BISE Bahawalpur, we are proud to uphold the highest standards in education for both boys and girls.</p>
+        </div>
+        <div class="footer-col">
+          <h5>About</h5>
+          <a href="#">About Us</a><a href="#">Why TPHS</a><a href="#">Admissions</a><a href="#">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Link</h5>
+          <a href="#">Gallery</a><a href="#">Programes</a><a href="#">Scholarships</a><a href="#">Super Skills</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contact Info</h5>
+          <div class="footer-contact">
+            <div class="fc-icon"><i class="ti ti-phone" aria-hidden="true"></i></div>
+            <div class="fc-text">0321 6805242 | 0300 0728885</div>
+          </div>
+          <div class="footer-contact">
+            <div class="fc-icon"><i class="ti ti-mail" aria-hidden="true"></i></div>
+            <div class="fc-text">connect.tphs@gmail.com</div>
+          </div>
+          <div class="footer-contact">
+            <div class="fc-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+            <div class="fc-text">Rafi Qamar Road, near Rehmania Masjid, Satellite Town Bahawalpur</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-copy">© Copyright 2025. All Rights Reserved by FUTURESOL TECH</div>
+    </div>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- ANALYSIS -->
+<div class="sec">
+  <div class="sl">My contributions — FutureSol Tech internship</div>
+  <div class="contribs">
+    <div class="contrib"><span class="ctag ct-u">UI / Visual</span><h4>Visual hierarchy</h4><p>Ensured heading scale, colour contrast and spacing guide the eye from hero headline → subtext → CTA button throughout all sections.</p></div>
+    <div class="contrib"><span class="ctag ct-f">Frontend</span><h4>Responsive layout</h4><p>Built and tested responsive breakpoints — the site must work for parents on mobile phones, the primary audience in Bahawalpur.</p></div>
+    <div class="contrib"><span class="ctag ct-u">UI / Visual</span><h4>Section consistency</h4><p>Applied consistent card styles, padding, and border-radius across Program cards, Pillar cards, and Info cards for a unified look.</p></div>
+    <div class="contrib"><span class="ctag ct-f">Frontend</span><h4>HTML/CSS/JS pages</h4><p>Coded responsive pages for the live client — translating design decisions into clean HTML, CSS and JavaScript interactions.</p></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sl">UX critique — what I'd improve</div>
+  <div class="ba-grid">
+    <div class="ba b">
+      <h4>Issues spotted on live site</h4>
+      <div class="ba-item">⚠ "Programes" typo in nav and headings</div>
+      <div class="ba-item">⚠ "Faculity" typo in About Us dropdown</div>
+      <div class="ba-item">⚠ Some images still showing as broken</div>
+      <div class="ba-item">⚠ Hero CTA "Register Now" links to Contact Us, not a dedicated admissions form</div>
+      <div class="ba-item">⚠ No loading states or skeleton screens</div>
+    </div>
+    <div class="ba a">
+      <h4>Recommended fixes</h4>
+      <div class="ba-item">✓ Fix spelling — builds trust with parents</div>
+      <div class="ba-item">✓ Add proper alt text for all images</div>
+      <div class="ba-item">✓ Build a dedicated admissions landing page with inline form</div>
+      <div class="ba-item">✓ Add skeleton loaders for program card images</div>
+      <div class="ba-item">✓ Make the Apply Online CTA more prominent on mobile</div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--color-text-secondary);font-style:italic;">Showing this critique in a portfolio proves design thinking — not just execution ability.</p>
+</div>
+
+<div class="cta">
+  <h3>Real client · Live production · FutureSol Tech internship 2024</h3>
+  <p>theprogrammerschool.edu.pk · HTML · CSS · JavaScript · Responsive</p>
+  <div class="cta-row">
+    <button class="cb cb-fill" onclick="sendPrompt('Write a Behance case study description for my work on The Programmer High School website during my FutureSol Tech internship')">Write Behance description ↗</button>
+    <button class="cb cb-out" onclick="sendPrompt('Now regenerate my resume with both portfolio case studies added, keeping Aspiring Software Developer in the tagline')">Regenerate resume with both projects ↗</button>
+  </div>
+</div>
+
+</div>
